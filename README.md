@@ -5,6 +5,7 @@ A contact form with a deep-sea look, built as a single HTML file. It speaks Engl
 HTML · CSS · vanilla JavaScript · one file · no dependencies · no build step
 
 Open `index.html` in a browser and it runs. That's the whole setup.
+<img width="1366" height="1282" alt="view" src="https://github.com/user-attachments/assets/d57392a2-da1b-4d6f-93dd-844991bc23c6" />
 
 ---
 
