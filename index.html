@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Blue Sea Studio — contact form">
+<meta name="theme-color" content="#0A3A5C">
+<title>Blue Sea — Contact</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --abyss:#06283F; --deep:#0A3A5C; --sea:#0E5E8C; --sea-strong:#0B4F79;
+    --wave:#1287C4; --aqua:#2DD4BF; --aqua-soft:#5EEAD4; --aqua-ink:#0F766E;
+    --foam:#F2F9FA; --paper:#FFFFFF; --field:#FAFDFE;
+    --ink:#122F44; --ink-soft:#35586E; --muted:#4A6B80; --ph:#71909F;
+    --line:#CDDFE7; --line-soft:#E3EEF2; --sand:#E9DFC9;
+    --danger:#BE3B2F; --danger-bg:#FBEFEC; --warn:#B97D10; --ok:#177A53;
+    --ring:0 0 0 3px rgba(18,135,196,.18);
+    color-scheme: light;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  [hidden]{ display:none !important; }
+  html{ scrollbar-color:#9FBFCE #EAF3F6; }
+  ::-webkit-scrollbar{ width:10px; height:10px; }
+  ::-webkit-scrollbar-track{ background:#EAF3F6; }
+  ::-webkit-scrollbar-thumb{ background:#B9D2DC; border-radius:8px; border:2px solid #EAF3F6; }
+  ::-webkit-scrollbar-thumb:hover{ background:#8FB4C6; }
+
+  body{
+    font-family:"Manrope","IBM Plex Sans Arabic",system-ui,sans-serif;
+    color:var(--ink); min-height:100vh; line-height:1.5;
+    background-color:var(--foam);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%230A3A5C' stroke-opacity='.05' stroke-width='1.2'%3E%3Cpath d='M-20 90 C110 40 250 130 390 70 S520 100 560 60'/%3E%3Cpath d='M-20 150 C120 100 260 190 400 130 S530 160 570 120'/%3E%3Cpath d='M-30 470 C120 420 260 510 410 450 S540 480 580 440'/%3E%3Cpath d='M120 300c60-42 152-42 212 8s-28 112-120 102-152-68-92-110z'/%3E%3Cpath d='M168 322c38-26 96-26 134 6s-18 70-76 64-96-44-58-70z'/%3E%3C/g%3E%3C/svg%3E"),
+      linear-gradient(180deg,#F5FAFB 0%,#EAF4F6 55%,#E3EFF3 100%);
+    background-size:520px 520px, 100% 100%;
+  }
+  html[lang="ar"] body{ font-family:"IBM Plex Sans Arabic","Manrope",system-ui,sans-serif; line-height:1.6; }
+  html[lang="ar"] *{ letter-spacing:0 !important; }
+
+  .wrap{ max-width:1100px; margin:0 auto; padding:28px 22px 44px; }
+
+  @keyframes rise{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+  .rise{ animation:rise .5s cubic-bezier(.2,.7,.3,1) both; }
+  .d1{ animation-delay:.07s; } .d2{ animation-delay:.14s; } .d3{ animation-delay:.22s; }
+
+  /* ---------- header ---------- */
+  .top{ display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:22px; }
+  .brand-row{ display:flex; align-items:center; gap:10px; min-width:0; }
+  .logo{ width:32px; height:32px; flex:none; }
+  .brand{ font-size:17px; font-weight:800; color:var(--deep); white-space:nowrap; }
+  .crumb-sep{ width:1px; height:18px; background:var(--line); }
+  .crumb{ font-size:13px; font-weight:600; color:var(--muted); white-space:nowrap; }
+  .lang-btn{
+    display:inline-flex; align-items:center; gap:7px; padding:8px 15px;
+    border:1px solid var(--line); border-radius:999px; background:var(--paper);
+    font:inherit; font-size:13.5px; font-weight:700; color:var(--ink-soft);
+    cursor:pointer; transition:border-color .15s, background .15s, color .15s;
+  }
+  .lang-btn:hover{ border-color:var(--wave); background:var(--foam); color:var(--sea-strong); }
+  .lang-btn .icon{ width:15px; height:15px; color:var(--sea); }
+  .lang-btn:focus-visible{ outline:none; box-shadow:var(--ring); border-color:var(--wave); }
+
+  /* ---------- layout ---------- */
+  .layout{ display:grid; grid-template-columns:350px 1fr; gap:22px; align-items:start; transition:opacity .15s ease; }
+  .layout.switching{ opacity:.3; }
+
+  /* ---------- info panel ---------- */
+  .panel{
+    position:sticky; top:22px; overflow:hidden; border-radius:14px;
+    padding:28px 26px 138px; color:#EAF6F8;
+    background:linear-gradient(168deg,#0F5480 0%,#0A3A5C 48%,#072B46 100%);
+    box-shadow:0 18px 40px -18px rgba(7,42,70,.5);
+  }
+  .panel::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(420px 300px at 18% 0%, rgba(56,189,248,.22), transparent 70%);
+  }
+  .panel > *{ position:relative; z-index:1; }
+  .panel h2{ font-size:24px; font-weight:800; line-height:1.25; }
+  .panel-sub{ margin-top:8px; font-size:13.5px; line-height:1.65; color:rgba(234,246,248,.75); }
+  .status{ display:inline-flex; align-items:center; gap:9px; margin-top:16px; font-size:12px; font-weight:600; color:rgba(234,246,248,.85); }
+  .dot{ width:8px; height:8px; border-radius:50%; background:#3ECF8E; position:relative; flex:none; }
+  .dot::after{ content:""; position:absolute; inset:-4px; border-radius:50%; border:2px solid rgba(62,207,142,.5); animation:pulse 2s ease-out infinite; }
+  @keyframes pulse{ 0%{ transform:scale(.6); opacity:1; } 100%{ transform:scale(1.5); opacity:0; } }
+
+  .c-grid{ display:grid; gap:17px; margin-top:24px; }
+  .c-row{ display:flex; gap:12px; align-items:flex-start; }
+  .c-row .icon{ width:18px; height:18px; color:var(--aqua-soft); flex:none; margin-top:2px; }
+  .c-label{ display:block; font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:rgba(234,246,248,.55); margin-bottom:2px; }
+  .c-value{ display:block; font-size:14px; font-weight:600; color:#F2FAFB; unicode-bidi:plaintext; text-decoration:none; line-height:1.45; }
+  a.c-value:hover{ color:var(--aqua-soft); text-decoration:underline; text-underline-offset:3px; }
+  .coords{
+    margin-top:26px; padding-top:16px; border-top:1px dashed rgba(234,246,248,.18);
+    font-size:11.5px; letter-spacing:.08em; font-variant-numeric:tabular-nums;
+    color:rgba(233,223,201,.62);
+  }
+
+  .waves{ position:absolute; inset-inline:0; bottom:0; height:110px; z-index:0; pointer-events:none; }
+  .waves svg{ position:absolute; bottom:0; left:0; width:200%; height:100%; }
+  .wave-front{ animation:waveShift 18s linear infinite; }
+  .wave-back{ animation:waveShift 30s linear infinite reverse; transform:translateY(8px); }
+  @keyframes waveShift{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  .wave-back{ animation-name:waveShiftBack; }
+  @keyframes waveShiftBack{ from{ transform:translate(-50%,8px); } to{ transform:translate(0,8px); } }
+
+  /* ---------- form card ---------- */
+  .form-card{
+    background:var(--paper); border:1px solid var(--line-soft); border-radius:14px;
+    padding:30px 32px 26px; box-shadow:0 12px 34px -16px rgba(10,58,92,.18);
+    min-width:0;
+  }
+  .form-head h1{ font-size:21px; font-weight:800; color:var(--deep); }
+  .req-note{ margin-top:4px; font-size:13px; color:var(--muted); }
+  .req-note b{ color:var(--danger); font-weight:700; }
+
+  .alert{
+    display:flex; gap:9px; align-items:flex-start; margin-top:16px;
+    background:var(--danger-bg); border:1px solid rgba(190,59,47,.28);
+    border-radius:9px; padding:10px 13px; font-size:13px; font-weight:600; color:#8F2B21;
+  }
+  .alert .icon{ width:16px; height:16px; color:var(--danger); flex:none; margin-top:1px; }
+
+  .fsec{ margin-top:26px; }
+  .sec-head{ display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+  .sec-num{ font-size:11px; font-weight:800; color:var(--aqua-ink); font-variant-numeric:tabular-nums; }
+  .sec-head h2{ font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); white-space:nowrap; }
+  .sec-line{ flex:1; height:1px; background:var(--line-soft); }
+
+  .grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .span2{ grid-column:span 2; }
+  .field{ min-width:0; border:none; }
+  .label-row{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:6px; }
+  .label-row label, .legend{ font-size:13px; font-weight:700; color:var(--ink); }
+  .legend{ display:block; margin-bottom:8px; padding:0; }
+  .req{ color:var(--danger); margin-inline-start:2px; }
+  .opt{ font-size:11.5px; font-weight:500; color:var(--ph); white-space:nowrap; }
+  .count{ font-size:12px; color:var(--ph); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .count.warn{ color:var(--warn); font-weight:700; }
+  .count.max{ color:var(--danger); font-weight:700; }
+
+  input[type="text"], input[type="email"], input[type="tel"], select, textarea{
+    width:100%; font:inherit; font-size:14.5px; color:var(--ink);
+    background:var(--field); border:1px solid var(--line); border-radius:9px;
+    padding:11px 13px; transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  input:hover, select:hover, textarea:hover{ border-color:#B7CFDA; }
+  input:focus, select:focus, textarea:focus{ outline:none; border-color:var(--wave); box-shadow:var(--ring); background:#fff; }
+  input::placeholder, textarea::placeholder{ color:var(--ph); }
+  input:-webkit-autofill{ -webkit-box-shadow:0 0 0 40px var(--field) inset; }
+  .invalid{ border-color:var(--danger) !important; }
+  .invalid:focus{ box-shadow:0 0 0 3px rgba(190,59,47,.14) !important; }
+
+  select{
+    appearance:none; cursor:pointer; padding-inline:13px 38px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234A6B80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-size:16px; background-position:right 12px center;
+  }
+  [dir="rtl"] select{ background-position:left 12px center; }
+  select.empty{ color:var(--ph); }
+  select option{ color:var(--ink); }
+  textarea{ min-height:128px; resize:vertical; line-height:1.6; }
+  .min-hint{ margin-top:5px; font-size:11.5px; color:var(--ph); }
+
+  .err{ display:flex; gap:6px; align-items:flex-start; margin-top:6px; font-size:12.5px; font-weight:600; color:var(--danger); }
+  .err .icon{ width:14px; height:14px; flex:none; margin-top:2px; }
+
+  /* pills */
+  .pills{ display:flex; flex-wrap:wrap; gap:8px; }
+  .pill{ position:relative; cursor:pointer; }
+  .pill input{ position:absolute; opacity:0; width:1px; height:1px; }
+  .pill span{
+    display:inline-flex; align-items:center; gap:8px; padding:8px 15px;
+    border:1px solid var(--line); border-radius:999px; background:#fff;
+    font-size:13.5px; font-weight:600; color:var(--ink-soft);
+    transition:border-color .15s, background .15s, color .15s;
+  }
+  .pill span::before{ content:""; width:7px; height:7px; border-radius:50%; border:1.5px solid #A9C6D2; transition:all .15s; }
+  .pill:hover span{ border-color:#A9C6D2; }
+  .pill input:checked + span{ border-color:var(--sea); background:#EEF6FA; color:var(--sea-strong); }
+  .pill input:checked + span::before{ background:var(--sea); border-color:var(--sea); }
+  .pill input:focus-visible + span{ box-shadow:var(--ring); border-color:var(--wave); }
+  .hint{ margin-top:9px; font-size:12.5px; font-weight:600; color:var(--aqua-ink); }
+
+  /* attachment */
+  .dropzone{
+    position:relative; display:flex; align-items:center; gap:12px;
+    padding:14px 16px; border:1.5px dashed #B9D2DC; border-radius:10px;
+    background:var(--field); cursor:pointer; transition:border-color .15s, background .15s;
+  }
+  .dropzone:hover{ border-color:var(--wave); background:#F3FAFC; }
+  .dropzone.drag{ border-color:var(--sea); background:#EAF5FA; }
+  .dropzone:focus-within{ box-shadow:var(--ring); border-color:var(--wave); }
+  .dropzone input{ position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+  .dropzone .icon{ width:19px; height:19px; color:var(--sea); flex:none; }
+  .dz-main{ display:block; font-size:13.5px; font-weight:600; color:var(--ink-soft); }
+  .dz-hint{ display:block; font-size:12px; color:var(--ph); margin-top:1px; }
+  .file-chip{
+    display:flex; align-items:center; gap:10px; padding:10px 12px;
+    border:1px solid var(--line-soft); border-radius:10px; background:var(--foam);
+  }
+  .file-chip > .icon{ width:18px; height:18px; color:var(--sea); flex:none; }
+  .file-name{ flex:1; min-width:0; font-size:13.5px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .file-size{ font-size:12px; color:var(--muted); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .file-x{
+    display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px;
+    border:none; border-radius:7px; background:transparent; color:var(--muted); cursor:pointer; transition:all .15s;
+  }
+  .file-x:hover{ background:var(--danger-bg); color:var(--danger); }
+  .file-x .icon{ width:15px; height:15px; }
+  .file-x:focus-visible{ outline:none; box-shadow:var(--ring); }
+
+  /* checkboxes */
+  .checks{ margin-top:24px; display:grid; gap:12px; }
+  .check{ display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:#3E5F74; line-height:1.55; cursor:pointer; }
+  .check input{
+    appearance:none; flex:none; width:18px; height:18px; margin-top:2px; cursor:pointer;
+    border:1px solid var(--line); border-radius:5px; background:var(--field); transition:all .15s;
+  }
+  .check input:hover{ border-color:#A9C6D2; }
+  .check input:checked{
+    background:var(--sea) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat;
+    border-color:var(--sea);
+  }
+  .check input:focus-visible{ outline:none; box-shadow:var(--ring); border-color:var(--wave); }
+  .check input.invalid{ border-color:var(--danger); }
+  .link{ color:var(--sea); font-weight:700; text-decoration:underline; text-underline-offset:2px; }
+  .link:hover{ color:var(--sea-strong); }
+
+  /* footer */
+  .form-foot{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    margin-top:24px; padding-top:20px; border-top:1px solid var(--line-soft);
+  }
+  .draft{ display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--muted); opacity:0; transition:opacity .3s; }
+  .draft.show{ opacity:1; }
+  .draft .icon{ width:13px; height:13px; color:var(--ok); }
+  .actions{ display:flex; gap:10px; margin-inline-start:auto; }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    font:inherit; font-size:14.5px; font-weight:700; padding:11px 20px;
+    border-radius:9px; border:1px solid transparent; cursor:pointer;
+    transition:background .15s, border-color .15s, color .15s, transform .1s, box-shadow .15s;
+  }
+  .btn:active{ transform:translateY(1px); }
+  .btn:focus-visible{ outline:none; box-shadow:var(--ring); }
+  .btn:disabled{ opacity:.75; cursor:not-allowed; transform:none; }
+  .btn-primary{ background:var(--sea); color:#fff; box-shadow:0 1px 2px rgba(7,42,70,.25); }
+  .btn-primary:hover:not(:disabled){ background:var(--sea-strong); box-shadow:0 4px 12px -4px rgba(11,79,121,.5); }
+  .btn-ghost{ background:#fff; border-color:var(--line); color:var(--ink-soft); }
+  .btn-ghost:hover:not(:disabled){ border-color:#A9C6D2; background:var(--foam); }
+  .btn-outline{ background:#fff; border-color:var(--sea); color:var(--sea-strong); }
+  .btn-outline:hover{ background:#EEF6FA; }
+  .btn .icon{ width:16px; height:16px; }
+  .spinner{ width:15px; height:15px; border-radius:50%; border:2px solid rgba(255,255,255,.35); border-top-color:#fff; animation:spin .7s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+
+  /* success */
+  .success{ animation:rise .35s ease-out both; }
+  @keyframes pop{ from{ transform:scale(.6); opacity:0; } to{ transform:scale(1); opacity:1; } }
+  .s-icon{
+    display:flex; align-items:center; justify-content:center; width:54px; height:54px;
+    border-radius:50%; background:rgba(23,122,83,.12); color:var(--ok); margin-bottom:16px;
+    animation:pop .4s cubic-bezier(.2,.7,.3,1.3) both;
+  }
+  .s-icon .icon{ width:26px; height:26px; }
+  .success h2{ font-size:22px; font-weight:800; color:var(--deep); margin-bottom:8px; }
+  [tabindex="-1"]{ outline:none; }
+  .s-body{ font-size:14.5px; color:#3E5F74; line-height:1.65; max-width:46ch; }
+  .s-ref{
+    display:inline-flex; flex-direction:column; gap:3px; margin:18px 0 22px;
+    background:var(--foam); border:1px solid var(--line-soft); border-radius:10px; padding:10px 14px;
+  }
+  .s-ref-label{ font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  .s-ref-code{ font-size:15px; font-weight:800; color:var(--sea-strong); font-variant-numeric:tabular-nums; letter-spacing:.03em; }
+
+  /* page footer */
+  .page-foot{ margin-top:20px; text-align:center; font-size:12px; color:var(--muted); }
+  .page-foot .sep{ margin:0 7px; color:var(--line); }
+  .page-foot a{ color:var(--muted); font-weight:600; }
+  .page-foot a:hover{ color:var(--sea); }
+
+  /* toast */
+  .toast-region{ position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:60; max-width:calc(100vw - 32px); }
+  .toast{
+    display:flex; align-items:center; gap:14px; padding:11px 16px;
+    background:var(--abyss); color:#EAF6F8; border-radius:10px; font-size:13.5px; font-weight:600;
+    box-shadow:0 14px 34px -10px rgba(6,40,63,.55); animation:toastIn .25s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes toastIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+  .toast.out{ animation:toastOut .18s ease-in both; }
+  @keyframes toastOut{ to{ opacity:0; transform:translateY(8px); } }
+  .toast button{
+    font:inherit; font-size:13.5px; font-weight:800; color:var(--aqua); background:transparent;
+    border:none; border-radius:6px; padding:4px 8px; cursor:pointer; white-space:nowrap;
+  }
+  .toast button:hover{ background:rgba(45,212,191,.14); }
+  .toast button:focus-visible{ outline:2px solid var(--aqua); outline-offset:1px; }
+
+  /* privacy dialog */
+  dialog{
+    border:none; border-radius:14px; padding:26px 26px 22px; width:min(520px, calc(100vw - 32px));
+    box-shadow:0 30px 70px -20px rgba(6,40,63,.5); color:var(--ink);
+  }
+  dialog[open]{ animation:pop .22s ease-out both; }
+  dialog::backdrop{ background:rgba(6,40,63,.55); }
+  dialog h2{ font-size:18px; font-weight:800; color:var(--deep); margin-bottom:12px; }
+  dialog p{ font-size:13.5px; line-height:1.7; color:#3E5F74; margin-bottom:10px; }
+  .dialog-foot{ display:flex; justify-content:flex-end; margin-top:14px; }
+
+  .icon{ display:inline-block; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  :focus-visible{ outline:2px solid var(--wave); outline-offset:2px; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:none; }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .layout{ grid-template-columns:1fr; }
+    .panel{ position:static; padding:24px 24px 118px; }
+    .c-grid{ grid-template-columns:1fr 1fr; gap:15px 20px; }
+    .coords{ margin-top:20px; }
+    .waves{ height:92px; }
+  }
+  @media (max-width:640px){
+    .wrap{ padding:16px 14px 36px; }
+    .grid{ grid-template-columns:1fr; }
+    .span2{ grid-column:auto; }
+    .form-card{ padding:22px 18px 20px; }
+    .panel{ padding:22px 20px 108px; }
+    .actions{ width:100%; }
+    .actions .btn{ flex:1; }
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea{ font-size:16px; }
+  }
+  @media (max-width:480px){
+    .c-grid{ grid-template-columns:1fr; }
+    .crumb-sep, .crumb{ display:none; }
+    .panel h2{ font-size:21px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *, *::before, *::after{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0E5E8C"/><stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+    <symbol id="i-logo" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="9" fill="url(#lg)" stroke="none"/>
+      <g stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M7 12c2.3-2.3 4.7-2.3 7 0s4.7 2.3 7 0"/>
+        <path d="M7 17c2.3-2.3 4.7-2.3 7 0s4.7 2.3 7 0"/>
+        <path d="M7 22c2.3-2.3 4.7-2.3 7 0s4.7 2.3 7 0"/>
+      </g>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21.4 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header class="top rise">
+    <div class="brand-row">
+      <svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg>
+      <span class="brand">Blue Sea</span>
+      <span class="crumb-sep" aria-hidden="true"></span>
+      <span class="crumb" data-i18n="brand_sub">Contact</span>
+    </div>
+    <button id="lang-toggle" class="lang-btn" type="button" aria-label="Switch language to Arabic">
+      <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+      <span id="lang-label">العربية</span>
+    </button>
+  </header>
+
+  <main class="layout">
+
+    <aside class="panel rise d1">
+      <h2 data-i18n="panel_title">We're here to help</h2>
+      <p class="panel-sub" data-i18n="panel_sub">Send a message and our crew will get back to you within one working day.</p>
+      <div class="status"><span class="dot" aria-hidden="true"></span><span data-i18n="status_online">Support team online</span></div>
+
+      <div class="c-grid">
+        <div class="c-row">
+          <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+          <div><span class="c-label" data-i18n="c_email">Email</span><a class="c-value" href="mailto:hello@bluesea.co">hello@bluesea.co</a></div>
+        </div>
+        <div class="c-row">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+          <div><span class="c-label" data-i18n="c_phone">Phone</span><a class="c-value" href="tel:+14155550132">+1 415 555 0132</a></div>
+        </div>
+        <div class="c-row">
+          <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+          <div><span class="c-label" data-i18n="c_office">Office</span><span class="c-value" data-i18n="office_value">Pier 7, Harbor District, San Francisco</span></div>
+        </div>
+        <div class="c-row">
+          <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+          <div><span class="c-label" data-i18n="c_hours">Working hours</span><span class="c-value" data-i18n="hours_value">Mon–Fri · 9:00–18:00 (PT)</span></div>
+        </div>
+      </div>
+
+      <div class="coords">37.808° N · 122.409° W</div>
+
+      <div class="waves" aria-hidden="true">
+        <svg class="wave-back" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="rgba(234,246,248,0.07)" d="M0,64 C120,32 240,32 360,64 C480,96 600,96 720,64 C840,32 960,32 1080,64 C1200,96 1320,96 1440,64 L1440,120 L0,120 Z"/>
+        </svg>
+        <svg class="wave-front" viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path fill="rgba(45,212,191,0.16)" d="M0,64 C120,96 240,96 360,64 C480,32 600,32 720,64 C840,96 960,96 1080,64 C1200,32 1320,32 1440,64 L1440,120 L0,120 Z"/>
+        </svg>
+      </div>
+    </aside>
+
+    <section class="form-card rise d2">
+      <form id="contact-form" novalidate>
+        <div class="form-head">
+          <h1 data-i18n="form_title">Contact us</h1>
+          <p class="req-note" data-i18n-html="req_note">Fields marked <b>*</b> are required.</p>
+        </div>
+
+        <div id="form-alert" class="alert" role="alert" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg>
+          <span data-i18n="alert_title">A few fields need attention below.</span>
+        </div>
+
+        <section class="fsec">
+          <div class="sec-head"><span class="sec-num">01</span><h2 data-i18n="sec1">Your details</h2><span class="sec-line"></span></div>
+          <div class="grid">
+            <div class="field">
+              <div class="label-row"><label for="f-name"><span data-i18n="f_name">Full name</span><span class="req" aria-hidden="true">*</span></label></div>
+              <input type="text" id="f-name" name="name" autocomplete="name" data-i18n-ph="f_name_ph" placeholder="Sarah Ahmed" aria-describedby="err-name">
+              <p class="err" id="err-name" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="f-email"><span data-i18n="f_email">Email address</span><span class="req" aria-hidden="true">*</span></label></div>
+              <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com" aria-describedby="err-email">
+              <p class="err" id="err-email" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label for="f-phone"><span data-i18n="f_phone">Phone number</span><span class="req" id="phone-req" aria-hidden="true" hidden>*</span></label>
+                <span class="opt" id="phone-opt" data-i18n="optional">(optional)</span>
+              </div>
+              <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" data-i18n-ph="f_phone_ph" placeholder="+1 415 555 0132" aria-describedby="err-phone">
+              <p class="err" id="err-phone" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="f-company"><span data-i18n="f_company">Company</span></label><span class="opt" data-i18n="optional">(optional)</span></div>
+              <input type="text" id="f-company" name="company" autocomplete="organization" data-i18n-ph="f_company_ph" placeholder="Company or organization">
+            </div>
+          </div>
+        </section>
+
+        <section class="fsec">
+          <div class="sec-head"><span class="sec-num">02</span><h2 data-i18n="sec2">Request details</h2><span class="sec-line"></span></div>
+          <div class="grid">
+            <div class="field">
+              <div class="label-row"><label for="f-country"><span data-i18n="f_country">Country</span><span class="req" aria-hidden="true">*</span></label></div>
+              <select id="f-country" name="country" autocomplete="country" aria-describedby="err-country">
+                <option value="" data-i18n="country_ph">Select country</option>
+                <option value="US" data-i18n="c_us">United States</option>
+                <option value="GB" data-i18n="c_gb">United Kingdom</option>
+                <option value="CA" data-i18n="c_ca">Canada</option>
+                <option value="DE" data-i18n="c_de">Germany</option>
+                <option value="FR" data-i18n="c_fr">France</option>
+                <option value="ES" data-i18n="c_es">Spain</option>
+                <option value="IT" data-i18n="c_it">Italy</option>
+                <option value="NL" data-i18n="c_nl">Netherlands</option>
+                <option value="SE" data-i18n="c_se">Sweden</option>
+                <option value="AE" data-i18n="c_ae">United Arab Emirates</option>
+                <option value="SA" data-i18n="c_sa">Saudi Arabia</option>
+                <option value="EG" data-i18n="c_eg">Egypt</option>
+                <option value="MA" data-i18n="c_ma">Morocco</option>
+                <option value="PK" data-i18n="c_pk">Pakistan</option>
+                <option value="IN" data-i18n="c_in">India</option>
+                <option value="TR" data-i18n="c_tr">Turkey</option>
+                <option value="AU" data-i18n="c_au">Australia</option>
+                <option value="JP" data-i18n="c_jp">Japan</option>
+                <option value="OT" data-i18n="c_ot">Other</option>
+              </select>
+              <p class="err" id="err-country" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="f-city"><span data-i18n="f_city">City</span></label><span class="opt" data-i18n="optional">(optional)</span></div>
+              <input type="text" id="f-city" name="city" autocomplete="address-level2" data-i18n-ph="f_city_ph" placeholder="San Francisco">
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="f-topic"><span data-i18n="f_topic">Topic</span><span class="req" aria-hidden="true">*</span></label></div>
+              <select id="f-topic" name="topic" aria-describedby="err-topic">
+                <option value="" data-i18n="topic_ph">What is this about?</option>
+                <option value="general" data-i18n="t_general">General inquiry</option>
+                <option value="project" data-i18n="t_project">Project &amp; quote</option>
+                <option value="partner" data-i18n="t_partner">Partnership</option>
+                <option value="support" data-i18n="t_support">Support</option>
+                <option value="feedback" data-i18n="t_feedback">Feedback</option>
+                <option value="other" data-i18n="t_other">Something else</option>
+              </select>
+              <p class="err" id="err-topic" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="f-budget"><span data-i18n="f_budget">Budget range</span></label><span class="opt" data-i18n="optional">(optional)</span></div>
+              <select id="f-budget" name="budget">
+                <option value="" data-i18n="budget_ph">Select a range</option>
+                <option value="u5" data-i18n="b1">Under $5,000</option>
+                <option value="5-15" data-i18n="b2">$5,000 – $15,000</option>
+                <option value="15-50" data-i18n="b3">$15,000 – $50,000</option>
+                <option value="o50" data-i18n="b4">Over $50,000</option>
+                <option value="unsure" data-i18n="b5">Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="f-timeline"><span data-i18n="f_timeline">Timeline</span></label><span class="opt" data-i18n="optional">(optional)</span></div>
+              <select id="f-timeline" name="timeline">
+                <option value="" data-i18n="timeline_ph">When do you need it?</option>
+                <option value="asap" data-i18n="tl1">ASAP (within a week)</option>
+                <option value="month" data-i18n="tl2">Within a month</option>
+                <option value="1-3" data-i18n="tl3">1–3 months</option>
+                <option value="flex" data-i18n="tl4">Flexible</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="label-row"><label for="f-hear"><span data-i18n="f_hear">How did you hear about us?</span></label><span class="opt" data-i18n="optional">(optional)</span></div>
+              <select id="f-hear" name="hear">
+                <option value="" data-i18n="hear_ph">Choose one</option>
+                <option value="search" data-i18n="h1">Search engine</option>
+                <option value="social" data-i18n="h2">Social media</option>
+                <option value="friend" data-i18n="h3">A friend or colleague</option>
+                <option value="event" data-i18n="h4">Event or conference</option>
+                <option value="other" data-i18n="h5">Other</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="fsec">
+          <div class="sec-head"><span class="sec-num">03</span><h2 data-i18n="sec3">Message</h2><span class="sec-line"></span></div>
+          <div class="grid">
+            <div class="field span2">
+              <div class="label-row">
+                <label for="f-message"><span data-i18n="f_message">Your message</span><span class="req" aria-hidden="true">*</span></label>
+                <span class="count" id="msg-count">0 / 1000</span>
+              </div>
+              <textarea id="f-message" name="message" rows="5" maxlength="1000" data-i18n-ph="f_message_ph" placeholder="Tell us about your request, goals, and anything we should know…" aria-describedby="err-message"></textarea>
+              <p class="min-hint" data-i18n="msg_min">Minimum 20 characters</p>
+              <p class="err" id="err-message" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            </div>
+
+            <div class="field span2">
+              <div class="label-row"><span class="legend" data-i18n="f_attach">Attachment</span><span class="opt" data-i18n="optional">(optional)</span></div>
+              <label class="dropzone" id="dropzone">
+                <input type="file" id="f-file" name="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" aria-describedby="err-file">
+                <svg class="icon" aria-hidden="true"><use href="#i-clip"/></svg>
+                <span><span class="dz-main" data-i18n="attach_main">Drag a file here, or click to browse</span><span class="dz-hint" data-i18n="attach_hint">PDF, PNG or JPG · up to 5 MB</span></span>
+              </label>
+              <div class="file-chip" id="file-chip" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>
+                <span class="file-name" id="file-name"></span>
+                <span class="file-size" id="file-size"></span>
+                <button type="button" class="file-x" id="file-remove" data-i18n-aria="attach_remove_aria" aria-label="Remove file">
+                  <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+                </button>
+              </div>
+              <p class="err" id="err-file" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+            </div>
+
+            <fieldset class="field span2">
+              <legend class="legend" data-i18n="f_channel">Preferred reply channel</legend>
+              <div class="pills">
+                <label class="pill"><input type="radio" name="channel" value="email" checked><span data-i18n="ch_email">Email</span></label>
+                <label class="pill"><input type="radio" name="channel" value="phone"><span data-i18n="ch_phone">Phone</span></label>
+                <label class="pill"><input type="radio" name="channel" value="whatsapp"><span data-i18n="ch_whatsapp">WhatsApp</span></label>
+              </div>
+              <p class="hint" id="channel-hint" data-i18n="channel_hint" hidden>We'll use the phone number you entered above.</p>
+            </fieldset>
+          </div>
+        </section>
+
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="f-newsletter" name="newsletter"><span data-i18n="f_newsletter">Send me the monthly newsletter. No spam, unsubscribe anytime.</span></label>
+          <div>
+            <label class="check"><input type="checkbox" id="f-consent" name="consent" aria-describedby="err-consent"><span data-i18n-html="f_consent">I agree to the <a href="#" class="link js-privacy">privacy policy</a> and to my details being used to reply to this request.</span></label>
+            <p class="err" id="err-consent" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"/></svg><span></span></p>
+          </div>
+        </div>
+
+        <div class="form-foot">
+          <span class="draft" id="draft-status" aria-live="polite">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="t_draft_saved">Draft saved</span>
+          </span>
+          <div class="actions">
+            <button type="button" class="btn btn-ghost" id="btn-clear"><span data-i18n="clear">Clear form</span></button>
+            <button type="submit" class="btn btn-primary" id="btn-send">
+              <span class="spinner" id="send-spinner" hidden></span>
+              <svg class="icon" id="send-icon" aria-hidden="true"><use href="#i-send"/></svg>
+              <span id="send-label" data-i18n="send">Send message</span>
+            </button>
+          </div>
+        </div>
+
+        <input type="text" class="hp" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </form>
+
+      <div class="success" id="success" hidden>
+        <div class="s-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></div>
+        <h2 id="s-title" tabindex="-1" data-i18n="s_title">Message sent</h2>
+        <p class="s-body" id="s-body"></p>
+        <div class="s-ref">
+          <span class="s-ref-label" data-i18n="s_ref">Reference number</span>
+          <span class="s-ref-code" id="s-ref-code"></span>
+        </div>
+        <div><button type="button" class="btn btn-outline" id="btn-again"><span data-i18n="send_another">Send another message</span></button></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-foot rise d3">
+    <span data-i18n="foot_rights">© 2026 Blue Sea Studio</span><span class="sep">·</span><a href="#" class="js-privacy" data-i18n="foot_privacy">Privacy policy</a>
+  </footer>
+</div>
+
+<div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+<dialog id="privacy-dialog" aria-labelledby="priv-title">
+  <h2 id="priv-title" data-i18n="priv_title">Privacy policy</h2>
+  <p data-i18n="priv_p1">We only use the details you send us to answer your message. Nothing is sold or shared with third parties.</p>
+  <p data-i18n="priv_p2">Drafts are stored locally in your browser and never leave your device. You can remove them at any time with the Clear form button.</p>
+  <div class="dialog-foot"><button type="button" class="btn btn-ghost" id="priv-close"><span data-i18n="priv_close">Close</span></button></div>
+</dialog>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  var I18N = {
+    en: {
+      doc_title: "Blue Sea — Contact",
+      brand_sub: "Contact",
+      lang_aria: "Switch language to Arabic",
+      panel_title: "We're here to help",
+      panel_sub: "Send a message and our crew will get back to you within one working day.",
+      status_online: "Support team online",
+      c_email: "Email", c_phone: "Phone", c_office: "Office", c_hours: "Working hours",
+      office_value: "Pier 7, Harbor District, San Francisco",
+      hours_value: "Mon–Fri · 9:00–18:00 (PT)",
+      form_title: "Contact us",
+      req_note: 'Fields marked <b>*</b> are required.',
+      sec1: "Your details", sec2: "Request details", sec3: "Message",
+      f_name: "Full name", f_name_ph: "Sarah Ahmed",
+      f_email: "Email address",
+      f_phone: "Phone number", f_phone_ph: "+1 415 555 0132",
+      f_company: "Company", f_company_ph: "Company or organization",
+      f_country: "Country", country_ph: "Select country",
+      f_city: "City", f_city_ph: "San Francisco",
+      f_topic: "Topic", topic_ph: "What is this about?",
+      t_general: "General inquiry", t_project: "Project & quote", t_partner: "Partnership",
+      t_support: "Support", t_feedback: "Feedback", t_other: "Something else",
+      f_budget: "Budget range", budget_ph: "Select a range",
+      b1: "Under $5,000", b2: "$5,000 – $15,000", b3: "$15,000 – $50,000", b4: "Over $50,000", b5: "Not sure yet",
+      f_timeline: "Timeline", timeline_ph: "When do you need it?",
+      tl1: "ASAP (within a week)", tl2: "Within a month", tl3: "1–3 months", tl4: "Flexible",
+      f_hear: "How did you hear about us?", hear_ph: "Choose one",
+      h1: "Search engine", h2: "Social media", h3: "A friend or colleague", h4: "Event or conference", h5: "Other",
+      f_message: "Your message",
+      f_message_ph: "Tell us about your request, goals, and anything we should know…",
+      msg_min: "Minimum 20 characters",
+      f_attach: "Attachment",
+      attach_main: "Drag a file here, or click to browse",
+      attach_hint: "PDF, PNG or JPG · up to 5 MB",
+      attach_remove_aria: "Remove file",
+      f_channel: "Preferred reply channel",
+      ch_email: "Email", ch_phone: "Phone", ch_whatsapp: "WhatsApp",
+      channel_hint: "We'll use the phone number you entered above.",
+      f_newsletter: "Send me the monthly newsletter. No spam, unsubscribe anytime.",
+      f_consent: 'I agree to the <a href="#" class="link js-privacy">privacy policy</a> and to my details being used to reply to this request.',
+      optional: "(optional)",
+      c_us: "United States", c_gb: "United Kingdom", c_ca: "Canada", c_de: "Germany", c_fr: "France",
+      c_es: "Spain", c_it: "Italy", c_nl: "Netherlands", c_se: "Sweden", c_ae: "United Arab Emirates",
+      c_sa: "Saudi Arabia", c_eg: "Egypt", c_ma: "Morocco", c_pk: "Pakistan", c_in: "India",
+      c_tr: "Turkey", c_au: "Australia", c_jp: "Japan", c_ot: "Other",
+      e_required: "This field is required.",
+      e_name: "Please enter your full name.",
+      e_email: "Enter a valid email address.",
+      e_phone: "Enter a valid phone number.",
+      e_message: "Please write at least 20 characters.",
+      e_consent: "Please accept the privacy policy to continue.",
+      e_select: "Please choose an option.",
+      e_file_size: "That file is larger than 5 MB.",
+      e_file_type: "Only PDF, PNG or JPG files are allowed.",
+      alert_title: "A few fields need attention below.",
+      send: "Send message", sending: "Sending…", clear: "Clear form",
+      send_another: "Send another message", undo: "Undo",
+      s_title: "Message sent",
+      s_body: "Thanks, {name}. We'll reply by {channel} within one working day.",
+      s_ref: "Reference number",
+      t_draft_restored: "We restored your saved draft.",
+      t_cleared: "Form cleared.",
+      t_draft_saved: "Draft saved",
+      foot_rights: "© 2026 Blue Sea Studio", foot_privacy: "Privacy policy",
+      priv_title: "Privacy policy",
+      priv_p1: "We only use the details you send us to answer your message. Nothing is sold or shared with third parties.",
+      priv_p2: "Drafts are stored locally in your browser and never leave your device. You can remove them at any time with the Clear form button.",
+      priv_close: "Close"
+    },
+    ar: {
+      doc_title: "بلو سي — تواصل معنا",
+      brand_sub: "تواصل معنا",
+      lang_aria: "التبديل إلى اللغة الإنجليزية",
+      panel_title: "نحن هنا للمساعدة",
+      panel_sub: "أرسل رسالة وسيرد عليك فريقنا خلال يوم عمل واحد.",
+      status_online: "فريق الدعم متصل الآن",
+      c_email: "البريد الإلكتروني", c_phone: "الهاتف", c_office: "المكتب", c_hours: "ساعات العمل",
+      office_value: "الرصيف 7، حي الميناء، سان فرانسيسكو",
+      hours_value: "الاثنين–الجمعة · 9:00–18:00",
+      form_title: "تواصل معنا",
+      req_note: 'الحقول المعلّمة بـ <b>*</b> مطلوبة.',
+      sec1: "بياناتك", sec2: "تفاصيل الطلب", sec3: "الرسالة",
+      f_name: "الاسم الكامل", f_name_ph: "مثال: سارة أحمد",
+      f_email: "البريد الإلكتروني",
+      f_phone: "رقم الهاتف", f_phone_ph: "+966 50 123 4567",
+      f_company: "الشركة أو الجهة", f_company_ph: "اسم الشركة أو الجهة",
+      f_country: "الدولة", country_ph: "اختر الدولة",
+      f_city: "المدينة", f_city_ph: "مثال: دبي",
+      f_topic: "موضوع الرسالة", topic_ph: "بمَ يتعلق طلبك؟",
+      t_general: "استفسار عام", t_project: "مشروع وعرض سعر", t_partner: "شراكة",
+      t_support: "دعم فني", t_feedback: "ملاحظات واقتراحات", t_other: "موضوع آخر",
+      f_budget: "الميزانية التقريبية", budget_ph: "اختر نطاقًا",
+      b1: "أقل من 5,000 دولار", b2: "5,000 – 15,000 دولار", b3: "15,000 – 50,000 دولار", b4: "أكثر من 50,000 دولار", b5: "غير محددة بعد",
+      f_timeline: "الإطار الزمني", timeline_ph: "متى تحتاجه؟",
+      tl1: "عاجل (خلال أسبوع)", tl2: "خلال شهر", tl3: "من شهر إلى ثلاثة أشهر", tl4: "مرن",
+      f_hear: "كيف عرفت عنا؟", hear_ph: "اختر إجابة",
+      h1: "محرك بحث", h2: "وسائل التواصل الاجتماعي", h3: "صديق أو زميل", h4: "فعالية أو مؤتمر", h5: "أخرى",
+      f_message: "رسالتك",
+      f_message_ph: "اكتب لنا عن طلبك وأهدافك وأي تفاصيل تود إضافتها…",
+      msg_min: "20 حرفًا على الأقل",
+      f_attach: "مرفق",
+      attach_main: "اسحب ملفًا هنا أو انقر للاختيار",
+      attach_hint: "PDF أو PNG أو JPG · حتى 5 ميغابايت",
+      attach_remove_aria: "إزالة الملف",
+      f_channel: "طريقة الرد المفضلة",
+      ch_email: "البريد الإلكتروني", ch_phone: "مكالمة هاتفية", ch_whatsapp: "واتساب",
+      channel_hint: "سنتواصل عبر رقم الهاتف الذي أدخلته أعلاه.",
+      f_newsletter: "أرغب في استلام النشرة الشهرية. بدون إزعاج، ويمكن إلغاء الاشتراك في أي وقت.",
+      f_consent: 'أوافق على <a href="#" class="link js-privacy">سياسة الخصوصية</a> وعلى استخدام بياناتي للرد على هذا الطلب.',
+      optional: "(اختياري)",
+      c_us: "الولايات المتحدة", c_gb: "المملكة المتحدة", c_ca: "كندا", c_de: "ألمانيا", c_fr: "فرنسا",
+      c_es: "إسبانيا", c_it: "إيطاليا", c_nl: "هولندا", c_se: "السويد", c_ae: "الإمارات العربية المتحدة",
+      c_sa: "السعودية", c_eg: "مصر", c_ma: "المغرب", c_pk: "باكستان", c_in: "الهند",
+      c_tr: "تركيا", c_au: "أستراليا", c_jp: "اليابان", c_ot: "أخرى",
+      e_required: "هذا الحقل مطلوب.",
+      e_name: "يرجى إدخال اسمك الكامل.",
+      e_email: "أدخل بريدًا إلكترونيًا صحيحًا.",
+      e_phone: "أدخل رقم هاتف صحيحًا.",
+      e_message: "يرجى كتابة 20 حرفًا على الأقل.",
+      e_consent: "يلزم قبول سياسة الخصوصية للمتابعة.",
+      e_select: "يرجى اختيار إجابة.",
+      e_file_size: "حجم الملف يتجاوز 5 ميغابايت.",
+      e_file_type: "يُسمح فقط بملفات PDF أو PNG أو JPG.",
+      alert_title: "بعض الحقول تحتاج إلى تصحيح.",
+      send: "إرسال الرسالة", sending: "جارٍ الإرسال…", clear: "مسح النموذج",
+      send_another: "إرسال رسالة أخرى", undo: "تراجع",
+      s_title: "تم إرسال رسالتك",
+      s_body: "شكرًا لك، {name}. سنرد عليك عبر {channel} خلال يوم عمل واحد.",
+      s_ref: "الرقم المرجعي",
+      t_draft_restored: "تمت استعادة مسودتك المحفوظة.",
+      t_cleared: "تم مسح النموذج.",
+      t_draft_saved: "تم حفظ المسودة",
+      foot_rights: "© 2026 استوديو بلو سي", foot_privacy: "سياسة الخصوصية",
+      priv_title: "سياسة الخصوصية",
+      priv_p1: "نستخدم البيانات التي ترسلها فقط للرد على رسالتك. لا نبيعها ولا نشاركها مع أي طرف ثالث.",
+      priv_p2: "تُحفظ المسودات محليًا في متصفحك ولا تغادر جهازك أبدًا. يمكنك حذفها في أي وقت عبر زر مسح النموذج.",
+      priv_close: "إغلاق"
+    }
+  };
+
+  var DKEY = "bluesea.draft.v1", LKEY = "bluesea.lang";
+  var lang = "en";
+  try { lang = localStorage.getItem(LKEY) === "ar" ? "ar" : "en"; } catch(e){}
+
+  var form = $("#contact-form");
+  var TEXT_IDS = ["name","email","phone","company","country","city","topic","budget","timeline","hear","message"];
+  var REQ_IDS = ["name","email","phone","country","topic","message"];
+  var els = {};
+  TEXT_IDS.forEach(function(n){ els[n] = $("#f-" + n); });
+  els.consent = $("#f-consent");
+  els.newsletter = $("#f-newsletter");
+
+  var errors = {}, fileErrKey = null, selectedFile = null;
+  var submitting = false, lastSubmit = null, refCode = "";
+  var toastState = null, toastTimer = null, draftTimer = null, statusTimer = null;
+
+  function t(key, vars){
+    var s = (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+    if (vars) s = s.replace(/\{(\w+)\}/g, function(_, k){ return vars[k] != null ? vars[k] : ""; });
+    return s;
+  }
+
+  function getChannel(){
+    var r = form.querySelector('input[name="channel"]:checked');
+    return r ? r.value : "email";
+  }
+
+  function tone(sel){ sel.classList.toggle("empty", sel.value === ""); }
+  function allTones(){ $$("select").forEach(tone); }
+
+  function updateCounter(){
+    var len = els.message.value.length, c = $("#msg-count");
+    c.textContent = len + " / 1000";
+    c.classList.toggle("warn", len > 900 && len < 1000);
+    c.classList.toggle("max", len >= 1000);
+  }
+
+  function updatePhoneTag(){
+    var req = getChannel() !== "email";
+    $("#phone-opt").hidden = req;
+    $("#phone-req").hidden = !req;
+    $("#channel-hint").hidden = !req;
+    if (!req && errors.phone && !els.phone.value.trim()) showErr("phone", null);
+  }
+
+  function validate(id){
+    var v;
+    switch(id){
+      case "name":
+        v = els.name.value.trim();
+        if (!v) return "e_required";
+        return v.length < 2 ? "e_name" : null;
+      case "email":
+        v = els.email.value.trim();
+        if (!v) return "e_required";
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? null : "e_email";
+      case "phone":
+        v = els.phone.value.trim();
+        var req = getChannel() !== "email";
+        if (!v) return req ? "e_required" : null;
+        var digits = v.replace(/\D/g, "");
+        return (/^\+?[0-9\s().-]{6,20}$/.test(v) && digits.length >= 7 && digits.length <= 15) ? null : "e_phone";
+      case "country": return els.country.value ? null : "e_select";
+      case "topic": return els.topic.value ? null : "e_select";
+      case "message":
+        v = els.message.value.trim();
+        if (!v) return "e_required";
+        return v.length < 20 ? "e_message" : null;
+      case "consent": return els.consent.checked ? null : "e_consent";
+    }
+    return null;
+  }
+
+  function showErr(id, key){
+    var p = $("#err-" + id), input = els[id];
+    if (!p || !input) return;
+    if (key){
+      errors[id] = key;
+      p.hidden = false;
+      p.querySelector("span").textContent = t(key);
+      input.classList.add("invalid");
+      input.setAttribute("aria-invalid", "true");
+    } else {
+      delete errors[id];
+      p.hidden = true;
+      input.classList.remove("invalid");
+      input.removeAttribute("aria-invalid");
+    }
+  }
+  function checkField(id){ showErr(id, validate(id)); }
+  function clearAllErrors(){
+    Object.keys(errors).forEach(function(id){ showErr(id, null); });
+    $("#form-alert").hidden = true;
+  }
+
+  /* ---------- draft ---------- */
+  function collect(){
+    var o = {};
+    TEXT_IDS.forEach(function(n){ o[n] = els[n].value; });
+    o.channel = getChannel();
+    o.newsletter = els.newsletter.checked;
+    return o;
+  }
+  function applyValues(o){
+    if (!o) return;
+    TEXT_IDS.forEach(function(n){ if (o[n] != null) els[n].value = o[n]; });
+    if (o.channel){
+      var r = form.querySelector('input[name="channel"][value="' + o.channel + '"]');
+      if (r) r.checked = true;
+    }
+    els.newsletter.checked = !!o.newsletter;
+    updateCounter(); updatePhoneTag(); allTones();
+  }
+  function queueDraft(){
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(saveDraft, 600);
+  }
+  function saveDraft(){
+    try { localStorage.setItem(DKEY, JSON.stringify(collect())); } catch(e){}
+    var s = $("#draft-status");
+    s.classList.add("show");
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(function(){ s.classList.remove("show"); }, 2200);
+  }
+  function dropDraft(){ try { localStorage.removeItem(DKEY); } catch(e){} }
+
+  /* ---------- toast ---------- */
+  function toast(key, actionKey, onAction){
+    toastState = { key: key, actionKey: actionKey, onAction: onAction };
+    renderToast();
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(dismissToast, actionKey ? 6000 : 4200);
+  }
+  function renderToast(){
+    if (!toastState) return;
+    var region = $("#toast-region");
+    region.innerHTML = "";
+    var box = document.createElement("div");
+    box.className = "toast";
+    var span = document.createElement("span");
+    span.textContent = t(toastState.key);
+    box.appendChild(span);
+    if (toastState.actionKey){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = t(toastState.actionKey);
+      btn.addEventListener("click", function(){
+        var fn = toastState && toastState.onAction;
+        dismissToast();
+        if (fn) fn();
+      });
+      box.appendChild(btn);
+    }
+    region.appendChild(box);
+  }
+  function dismissToast(){
+    clearTimeout(toastTimer);
+    toastState = null;
+    var box = $("#toast-region .toast");
+    if (box){ box.classList.add("out"); setTimeout(function(){ box.remove(); }, 180); }
+  }
+
+  /* ---------- file ---------- */
+  var fileInput = $("#f-file"), dz = $("#dropzone");
+  function fmtSize(b){
+    return b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+  }
+  function showFileErr(key){
+    fileErrKey = key;
+    var p = $("#err-file");
+    p.hidden = false;
+    p.querySelector("span").textContent = t(key);
+  }
+  function clearFileErr(){ fileErrKey = null; $("#err-file").hidden = true; }
+  function resetFileUI(){
+    selectedFile = null;
+    fileInput.value = "";
+    $("#file-chip").hidden = true;
+    dz.hidden = false;
+    clearFileErr();
+  }
+  function handleFile(f){
+    if (!f) return;
+    if (!/\.(pdf|png|jpe?g)$/i.test(f.name)){ showFileErr("e_file_type"); fileInput.value = ""; return; }
+    if (f.size > 5 * 1024 * 1024){ showFileErr("e_file_size"); fileInput.value = ""; return; }
+    selectedFile = f;
+    $("#file-name").textContent = f.name;
+    $("#file-size").textContent = fmtSize(f.size);
+    dz.hidden = true;
+    $("#file-chip").hidden = false;
+    clearFileErr();
+  }
+  fileInput.addEventListener("change", function(){ handleFile(fileInput.files[0]); });
+  ["dragenter","dragover"].forEach(function(ev){
+    dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add("drag"); });
+  });
+  dz.addEventListener("dragleave", function(){ dz.classList.remove("drag"); });
+  dz.addEventListener("drop", function(e){
+    e.preventDefault();
+    dz.classList.remove("drag");
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f){
+      try { fileInput.files = e.dataTransfer.files; } catch(err){}
+      handleFile(f);
+    }
+  });
+  document.addEventListener("dragover", function(e){ e.preventDefault(); });
+  document.addEventListener("drop", function(e){ e.preventDefault(); });
+  $("#file-remove").addEventListener("click", resetFileUI);
+
+  /* ---------- language ---------- */
+  function setLang(l){
+    lang = l;
+    try { localStorage.setItem(LKEY, l); } catch(e){}
+    var html = document.documentElement;
+    html.lang = l;
+    html.dir = l === "ar" ? "rtl" : "ltr";
+    document.title = t("doc_title");
+    $("#lang-label").textContent = l === "en" ? "العربية" : "English";
+    $("#lang-toggle").setAttribute("aria-label", t("lang_aria"));
+    $$("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+    $$("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+    $$("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.getAttribute("data-i18n-ph")); });
+    $$("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
+    Object.keys(errors).forEach(function(id){
+      var p = $("#err-" + id);
+      if (p) p.querySelector("span").textContent = t(errors[id]);
+    });
+    if (fileErrKey) $("#err-file").querySelector("span").textContent = t(fileErrKey);
+    if (submitting) $("#send-label").textContent = t("sending");
+    if (!$("#success").hidden && lastSubmit) renderSuccess();
+    if (toastState) renderToast();
+    updatePhoneTag();
+    allTones();
+  }
+  $("#lang-toggle").addEventListener("click", function(){
+    var next = lang === "en" ? "ar" : "en";
+    var layout = $(".layout");
+    layout.classList.add("switching");
+    setTimeout(function(){
+      setLang(next);
+      layout.classList.remove("switching");
+    }, 150);
+  });
+
+  /* ---------- validation events ---------- */
+  form.addEventListener("input", function(e){
+    var n = e.target.name;
+    if (n && errors[n]) checkField(n);
+    if (e.target === els.message) updateCounter();
+    if (n && n !== "website" && n !== "file") queueDraft();
+  });
+  form.addEventListener("change", function(e){
+    var el = e.target, n = el.name;
+    if (el.tagName === "SELECT"){
+      tone(el);
+      if (errors[n] || n === "country" || n === "topic") checkField(n);
+      queueDraft();
+    }
+    if (n === "channel"){ updatePhoneTag(); if (errors.phone) checkField("phone"); queueDraft(); }
+    if (n === "consent" && errors.consent) checkField("consent");
+    if (n === "newsletter") queueDraft();
+  });
+  form.addEventListener("focusout", function(e){
+    var n = e.target.name;
+    if (REQ_IDS.indexOf(n) !== -1){
+      if (String(e.target.value || "").trim() !== "" || errors[n]) checkField(n);
+    }
+  });
+
+  /* ---------- reset / clear ---------- */
+  function resetFormUI(){
+    form.reset();
+    clearAllErrors();
+    resetFileUI();
+    updateCounter(); updatePhoneTag(); allTones();
+    $("#draft-status").classList.remove("show");
+  }
+  $("#btn-clear").addEventListener("click", function(){
+    if (submitting) return;
+    var snapshot = collect();
+    snapshot.consent = els.consent.checked;
+    resetFormUI();
+    dropDraft();
+    toast("t_cleared", "undo", function(){
+      applyValues(snapshot);
+      els.consent.checked = !!snapshot.consent;
+      saveDraft();
+    });
+    els.name.focus();
+  });
+
+  /* ---------- submit ---------- */
+  function setBusy(b){
+    submitting = b;
+    $("#btn-send").disabled = b;
+    $("#btn-clear").disabled = b;
+    $("#send-label").textContent = t(b ? "sending" : "send");
+    $("#send-spinner").hidden = !b;
+    $("#send-icon").hidden = b;
+  }
+  function renderSuccess(){
+    if (!lastSubmit) return;
+    $("#s-body").textContent = t("s_body", {
+      name: lastSubmit.name.split(/\s+/)[0],
+      channel: t("ch_" + lastSubmit.channel)
+    });
+    $("#s-ref-code").textContent = refCode;
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (submitting) return;
+    if ($("#hp").value) return;
+
+    var ids = ["name","email","phone","country","topic","message","consent"];
+    var first = null;
+    ids.forEach(function(id){
+      var k = validate(id);
+      showErr(id, k);
+      if (k && !first) first = id;
+    });
+    if (first){
+      $("#form-alert").hidden = false;
+      var el = els[first];
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    $("#form-alert").hidden = true;
+    setBusy(true);
+    setTimeout(function(){
+      setBusy(false);
+      lastSubmit = { name: els.name.value.trim(), channel: getChannel() };
+      refCode = "BS-" + new Date().getFullYear() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      dropDraft();
+      renderSuccess();
+      form.hidden = true;
+      $("#success").hidden = false;
+      resetFormUI();
+      $(".form-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("#s-title").focus({ preventScroll: true });
+    }, 1100);
+  });
+  $("#btn-again").addEventListener("click", function(){
+    $("#success").hidden = true;
+    form.hidden = false;
+    $(".form-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    els.name.focus({ preventScroll: true });
+  });
+
+  /* ---------- privacy dialog ---------- */
+  var dialog = $("#privacy-dialog");
+  document.addEventListener("click", function(e){
+    var a = e.target.closest ? e.target.closest(".js-privacy") : null;
+    if (a){ e.preventDefault(); dialog.showModal(); }
+  });
+  $("#priv-close").addEventListener("click", function(){ dialog.close(); });
+  dialog.addEventListener("click", function(e){ if (e.target === dialog) dialog.close(); });
+
+  /* ---------- init ---------- */
+  setLang(lang);
+  updateCounter();
+  updatePhoneTag();
+  allTones();
+  try {
+    var raw = localStorage.getItem(DKEY);
+    if (raw){
+      var d = JSON.parse(raw);
+      if (d && (d.name || d.email || d.message)){
+        applyValues(d);
+        toast("t_draft_restored");
+      }
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>
